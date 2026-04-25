@@ -1,0 +1,506 @@
+/* Google Font — must be the very first rule */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* ---- Variables ---- */
+:root {
+  --bg:         #ffffff;
+  --text:       #1a1a1a;
+  --nav:        #999;
+  --nav-hover:  #1a1a1a;
+  --rule:       #e6e6e6;
+  --font:       'EB Garamond', Georgia, serif;
+  --header-h:   54px;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ================================================================
+   HEADER  (built by nav.js, injected into every page)
+================================================================ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  background: rgba(255,255,255,0.96);
+  z-index: 200;
+}
+
+.site-title {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+  margin-right: 32px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Nav links and dropdown trigger labels */
+.nav-link,
+.nav-label {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--nav);
+  cursor: pointer;
+  padding: 0 11px;
+  transition: color 180ms;
+  white-space: nowrap;
+}
+.nav-link:hover,
+.nav-label:hover { color: var(--nav-hover); }
+
+/* Dropdowns */
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;   /* flush, no gap — gap causes hover dead zone */
+  left: 0;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  min-width: 150px;
+  padding: 10px 0;
+  z-index: 300;
+}
+.nav-dropdown:hover .dropdown-menu { display: block; }
+
+.dropdown-menu a {
+  display: block;
+  padding: 7px 16px;
+  font-family: var(--font);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--nav);
+  transition: color 180ms;
+}
+.dropdown-menu a:hover { color: var(--nav-hover); }
+
+/* Instagram icon */
+.nav-instagram {
+  color: var(--nav);
+  transition: color 180ms;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+}
+.nav-instagram:hover { color: var(--nav-hover); }
+.nav-instagram svg { display: block; }
+
+/* Mobile burger */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20px;
+  height: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+}
+.nav-burger span { display: block; height: 1px; background: var(--text); }
+
+/* Hide work-page header (it's a full-screen view with its own close button) */
+.page-work .site-header { display: none; }
+
+@media (max-width: 768px) {
+  .site-nav, .header-right { display: none; }
+  .nav-burger { display: flex; }
+
+  .site-header.nav-open {
+    height: auto;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    align-items: flex-start;
+  }
+  .site-header.nav-open .site-title {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+  }
+  .site-header.nav-open .nav-burger {
+    height: var(--header-h);
+    align-items: center;
+  }
+  .site-header.nav-open .site-nav,
+  .site-header.nav-open .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 10px;
+  }
+  .dropdown-menu {
+    position: static;
+    border: none;
+    padding: 4px 0 4px 16px;
+    display: block;
+  }
+}
+
+/* ================================================================
+   HOME PAGE  — centered image below header
+================================================================ */
+.page-home {
+  min-height: 100vh;
+}
+
+.home-image-wrap {
+  padding-top: calc(var(--header-h) + 32px);
+  padding-bottom: 48px;
+  padding-left: 40px;
+  padding-right: 40px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.home-image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - var(--header-h) - 80px);
+  width: auto;
+  height: auto;
+}
+
+/* ================================================================
+   GALLERY GRID  — 3-column square crops
+================================================================ */
+.page-gallery main {
+  padding-top: calc(var(--header-h) + 28px);
+}
+
+.gallery-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px 80px;
+}
+
+.gallery-title {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nav);
+  margin-bottom: 20px;
+}
+
+.gallery-description {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 28px;
+}
+
+.gallery-grid {
+  columns: 3;
+  column-gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid { columns: 2; }
+}
+@media (max-width: 520px) {
+  .gallery-grid { columns: 1; }
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #f0efed;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 300ms ease;
+}
+
+.gallery-item:hover img { transform: scale(1.04); }
+
+/* ================================================================
+   WORK DETAIL  — full-screen view, no site header
+   Side arrows and close button are fixed-position in work.html
+================================================================ */
+
+/* Image-flanking arrows — flex siblings inside .work-image-col */
+.work-prev,
+.work-next {
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--nav);
+  cursor: pointer;
+  transition: color 180ms;
+  line-height: 1;
+  flex-shrink: 0;
+  padding: 8px 6px;
+  user-select: none;
+}
+.work-prev:hover,
+.work-next:hover { color: var(--nav-hover); }
+
+/* Close button — top right, returns to gallery */
+.work-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text);
+  cursor: pointer;
+  z-index: 100;
+  transition: color 180ms, background 180ms;
+  line-height: 1;
+  background: rgba(255,255,255,0.85);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.10);
+}
+.work-close:hover { color: var(--nav); background: rgba(255,255,255,1); }
+
+/* Main content area — centred, padded away from side arrows */
+.work-main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 80px;
+  background: var(--bg);
+}
+
+.work-layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 56px;
+  align-items: start;
+  width: 100%;
+  max-width: 1060px;
+}
+
+@media (max-width: 820px) {
+  .work-layout { grid-template-columns: 1fr; gap: 28px; }
+  .work-main { padding: 48px 48px; align-items: flex-start; }
+}
+
+/* Image column — arrow ‹ [mat] › in a row, arrows centred on the image */
+.work-image-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Image column — white mat effect */
+.work-image-mat {
+  flex: 1;
+  background: #f9f9f7;
+  padding: 20px;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.07);
+}
+
+.work-image-wrap {
+  position: relative;  /* loupe positions relative to this */
+  display: block;
+}
+
+.work-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Meta column */
+.work-title {
+  font-family: var(--font);
+  font-size: 19px;
+  font-weight: 400;
+  margin-bottom: 18px;
+  letter-spacing: 0.01em;
+}
+
+.work-metadata {
+  margin-bottom: 28px;
+}
+
+.meta-row {
+  display: flex;
+  gap: 0;
+  margin-bottom: 3px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.meta-row dt {
+  color: var(--nav);
+  font-weight: 400;
+  /* no label — metadata renders as plain lines like the reference */
+  display: none;
+}
+
+.meta-row dd {
+  margin: 0;
+  color: var(--nav);
+}
+
+.sold { color: var(--nav); }
+
+.work-narrative {
+  font-size: 15px;
+  line-height: 1.85;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  color: var(--text);
+}
+.work-narrative p + p { margin-top: 0.9em; }
+
+/* ================================================================
+   ABOUT
+================================================================ */
+.page-about main { padding-top: calc(var(--header-h) + 40px); }
+
+.about-main {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 28px 80px;
+}
+
+.about-content h1 {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nav);
+  margin-bottom: 32px;
+}
+
+.about-content p,
+.about-content li {
+  font-size: 15px;
+  line-height: 1.85;
+  margin-bottom: 1em;
+}
+
+.cv-download {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nav);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+  margin-bottom: 20px;
+  transition: color 180ms;
+}
+.cv-download:hover { color: var(--nav-hover); }
+
+.cv-embed {
+  width: 100%;
+  height: 80vh;
+  border: 1px solid var(--rule);
+  display: block;
+}
+
+/* ================================================================
+   CONTACT
+================================================================ */
+.page-contact main { padding-top: calc(var(--header-h) + 40px); }
+
+.contact-main {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 28px 80px;
+}
+
+.contact-title {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nav);
+  margin-bottom: 32px;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+
+.form-field label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nav);
+}
+
+.form-field input,
+.form-field textarea {
+  font-family: var(--font);
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 0;
+  color: var(--text);
+  outline: none;
+  transition: border-color 180ms;
+  resize: vertical;
+}
+.form-field input:focus,
+.form-field textarea:focus { border-color: var(--text); }
+
+.form-submit {
+  align-self: flex-start;
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--text);
+  cursor: pointer;
+  padding: 4px 0;
+  color: var(--text);
+  transition: color 180ms, border-color 180ms;
+}
+.form-submit:hover { color: var(--nav); border-color: var(--nav); }
+
+/* ================================================================
+   FOCUS
+================================================================ */
+*:focus-visible { outline: 1px solid var(--nav); outline-offset: 2px; }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Kate Snow</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-work">
+
+  <!-- Close button returns to gallery -->
+  <a class="work-close" id="workClose" href="gallery.html">&#215;</a>
+
+  <main class="work-main">
+    <div class="work-layout">
+
+      <div class="work-image-col">
+        <!-- Arrows flank the image, not the page -->
+        <a class="work-prev" id="workPrev" href="#">&#8249;</a>
+        <div class="work-image-mat">
+          <div class="work-image-wrap" id="workImageWrap">
+            <img id="workImage" alt="" class="work-image">
+          </div>
+        </div>
+        <a class="work-next" id="workNext" href="#">&#8250;</a>
+      </div>
+
+      <div class="work-meta-col">
+        <h1 class="work-title" id="workTitle"></h1>
+        <dl class="work-metadata" id="workMeta"></dl>
+        <div class="work-narrative" id="workNarrative"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/loupe.js"></script>
+  <script src="js/work.js"></script>
+</body>
+</html>

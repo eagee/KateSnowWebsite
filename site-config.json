@@ -1,0 +1,32 @@
+{
+  "siteTitle": "Kate Snow",
+  "homeImage": "content/portfolio/paintings/new-work/images/18-Final.jpg",
+  "homeImageAlt": "Featured work",
+  "homeLinkTo": "content/portfolio/paintings/new-work",
+  "instagramUrl": "https://www.instagram.com/placeholder",
+  "contactEmail": "kate.snow98@gmail.com",
+
+  "magnifier": {
+    "lensSize": 150,
+    "zoomRatio": 3
+  },
+
+  "nav": [
+    {
+      "label": "Paintings",
+      "children": [
+        { "label": "New Work", "path": "content/portfolio/paintings/new-work" }
+      ]
+    },
+    { "label": "Prints",    "path": "content/portfolio/prints" },
+    {
+      "label": "EarthWorks",
+      "children": [
+        { "label": "Topsail",  "path": "content/portfolio/earthworks/topsail" },
+        { "label": "Socorro",  "path": "content/portfolio/earthworks/socorro" },
+        { "label": "Prescott", "path": "content/portfolio/earthworks/prescott" }
+      ]
+    },
+    { "label": "Projects", "path": "content/portfolio/projects" }
+  ]
+}

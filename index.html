@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kate Snow</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+  <div class="home-image-wrap" id="homeLink">
+    <img id="homeImg" alt="" class="home-image">
+  </div>
+  <script src="js/nav.js"></script>
+  <script src="js/loupe.js"></script>
+  <script>
+    (async () => {
+      const config = await window.__configPromise;
+      if (!config) return;
+      const img  = document.getElementById('homeImg');
+      const link = document.getElementById('homeLink');
+      img.src = config.homeImage;
+      img.alt = config.homeImageAlt;
+      link.addEventListener('click', () => {
+        location.href = 'gallery.html?path=' + encodeURIComponent(config.homeLinkTo);
+      });
+      // Loupe on the home image
+      const onReady = () => initLoupe(img, config.magnifier);
+      if (img.complete && img.naturalWidth > 0) { onReady(); }
+      else { img.addEventListener('load', onReady, { once: true }); }
+    })();
+  </script>
+</body>
+</html>

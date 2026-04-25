@@ -1,0 +1,32 @@
+Call this Chat Katesnow.work.
+
+My wife needs a new portfolio site as a fine artist that is a printmaker and painter. She has two websites that inspire her work which are:
+
+https://www.annmarienafziger.com/
+
+and
+
+https://www.jeffhein.com/home
+
+What she likes about annmarie:
+Simple header, font, menu optiosn are small and faint, structure of header is good
+insta button in header is good
+home is landing page, if you click on paintings that's one gallery. It's a grid that is arranged spatially
+Gallery has a detail view for each piece, and left and right buttons to navigate to next piece
+She wants to be able to use right hand view for narrative
+almost exactly what she wants except with the drop down menus from Jeff's site
+
+What she likes about Jeffhein:
+Header is good, font is noot as good
+She likes the drop down menu for portfolio on this site
+Under portfolio there could be multiple galleries driven by directories of photos and meta data
+No overall gallery, galleries only include what's under a folder
+
+
+Primary:
+Header just like ann marie but with drop downs for each major category (folder driven) of art (land art, paintings, projects)
+The header has a left-aligned 'home' option that shows a single image, and when you click it, it brings you to the paintings gallery (but the image and the gallery it navigaes to needs to be defined in json)
+The header as a right-aligned that has an 'about' option, with drop down menus bio, cv, artist statement options
+The header has a contact option with a contact box that will email kate with name, email, and message options, the email will got to kate.snow98@gmail.com/
+The header will have an instagram button to go to her insta
+Manifying glass as mouse over 

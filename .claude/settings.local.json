@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.annmarienafziger.com)",
+      "WebFetch(domain:www.jeffhein.com)",
+      "WebFetch(domain:katesnow.work)",
+      "Bash(curl *)"
+    ]
+  }
+}

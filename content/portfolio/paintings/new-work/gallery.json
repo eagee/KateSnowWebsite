@@ -1,0 +1,96 @@
+{
+  "title": "New Work",
+  "description": "",
+  "works": [
+    {
+      "id": "paintings-001",
+      "filename": "10-scaled.png",
+      "title": "Untitled 1",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    },
+    {
+      "id": "paintings-002",
+      "filename": "11-scaled.png",
+      "title": "Untitled 2",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    },
+    {
+      "id": "paintings-003",
+      "filename": "12-1-scaled.png",
+      "title": "Untitled 3",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    },
+    {
+      "id": "paintings-004",
+      "filename": "13-scaled.png",
+      "title": "Untitled 4",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    },
+    {
+      "id": "paintings-005",
+      "filename": "14-scaled.png",
+      "title": "Untitled 5",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    },
+    {
+      "id": "paintings-006",
+      "filename": "15-1-scaled.png",
+      "title": "Untitled 6",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    },
+    {
+      "id": "paintings-007",
+      "filename": "16-scaled.png",
+      "title": "Untitled 7",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    },
+    {
+      "id": "paintings-008",
+      "filename": "17-scaled.png",
+      "title": "Untitled 8",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    },
+    {
+      "id": "paintings-009",
+      "filename": "18-Final.jpg",
+      "title": "Untitled 9",
+      "medium": "Oil on canvas",
+      "size": "TBD",
+      "date": "2024",
+      "price": "price available upon request",
+      "narrative": "Narrative TBD."
+    }
+  ]
+}
