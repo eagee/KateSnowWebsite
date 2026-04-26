@@ -7,7 +7,11 @@
   "contactEmail": "kate.snow98@gmail.com",
 
   "magnifier": {
-    "lensSize": 150,
+    "lensSize": 240,
+    "zoomRatio": 5
+  },
+  "magnifierWork": {
+    "lensSize": 216,
     "zoomRatio": 3
   },
 

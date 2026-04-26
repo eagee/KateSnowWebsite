@@ -22,9 +22,14 @@ async function initWork() {
   img.src = galleryPath + '/images/' + work.filename;
   img.alt = work.title;
 
-  // Loupe — wait for image dimensions and config
+  // Loupe + orientation layout — wait for image dimensions and config
   const config = await window.__configPromise;
-  const onImageReady = () => initLoupe(img, config.magnifier);
+  const onImageReady = () => {
+    initLoupe(img, config.magnifierWork || config.magnifier);
+    if (img.naturalWidth > img.naturalHeight) {
+      document.querySelector('.work-layout').classList.add('work-layout--landscape');
+    }
+  };
   if (img.complete && img.naturalWidth > 0) {
     onImageReady();
   } else {
